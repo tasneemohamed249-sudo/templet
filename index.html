@@ -1,0 +1,1252 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <title>Portfolio Template</title>
+
+  <!-- mobile responsive meta -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5">
+
+  <!-- ** Plugins Needed for the Project ** -->
+  <link rel="stylesheet" href="plugins/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="plugins/slick/slick.css">
+  <link rel="stylesheet" href="plugins/themify-icons/themify-icons.css">
+
+  <!-- Main Stylesheet -->
+  <link href="css/style.css" rel="stylesheet">
+
+  <!-- Favicon -->
+  <link rel="shortcut icon" href="images/favicon.ico" type="image/x-icon">
+  <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+
+  <style>
+    html, body {
+      max-width: 100% !important;
+      overflow-x: hidden !important;
+    }
+
+    #skills .skill-card {
+      cursor: pointer !important;
+      transition: transform 0.28s ease !important;
+      text-align: center !important;
+    }
+
+    #skills .skill-card:hover {
+      transform: translateY(-6px) !important;
+    }
+
+    #skills .skill-color-box {
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      width: 100% !important;
+      height: 120px !important;
+      border-radius: 8px !important;
+      padding: 16px !important;
+      box-sizing: border-box !important;
+      box-shadow: 0 6px 18px rgba(53, 39, 67, 0.08) !important;
+      transition: box-shadow 0.28s ease !important;
+    }
+
+    #skills .skill-card:hover .skill-color-box {
+      box-shadow: 0 14px 26px rgba(53, 39, 67, 0.16) !important;
+    }
+
+    #skills .skill-orange { background: #D9B58C !important; }
+    #skills .skill-purple { background: #A58CBF !important; }
+    #skills .skill-blue { background: #B7D8D8 !important; }
+    #skills .skill-coral { background: #DFA49B !important; }
+
+    #skills .skill-tag {
+      display: inline-block !important;
+      margin: 0 auto !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      line-height: 1.3 !important;
+      color: #241930 !important;
+      background: rgba(255, 255, 255, 0.75) !important;
+      padding: 6px 12px !important;
+      border-radius: 20px !important;
+    }
+
+    #skills .skill-name {
+      text-align: center !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 17px !important;
+      font-weight: 600 !important;
+      color: #352743 !important;
+      margin-top: 14px !important;
+      margin-bottom: 4px !important;
+    }
+
+    #skills .skill-sub {
+      display: block !important;
+      text-align: center !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 13px !important;
+      color: #6c6278 !important;
+    }
+
+    #experience {
+      position: relative !important;
+      padding-top: 70px !important;
+      padding-bottom: 80px !important;
+      background: linear-gradient(180deg, #3b1c7a 0%, #2a1259 46%, #ffffff 46%, #ffffff 100%) !important;
+    }
+
+    #experience .section-title {
+      color: #ffffff !important;
+      font-weight: 700 !important;
+      margin-bottom: 10px !important;
+    }
+
+    #experience .exp-subtitle {
+      color: rgba(255, 255, 255, 0.85) !important;
+      font-size: 16px !important;
+      margin-bottom: 40px !important;
+    }
+
+    #experience .exp-split-card {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      background: #ffffff !important;
+      border-radius: 18px !important;
+      overflow: hidden !important;
+      box-shadow: 0 20px 50px rgba(34, 15, 75, 0.18) !important;
+      border: none !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    #experience .exp-split-card:hover {
+      transform: translateY(-6px) !important;
+      box-shadow: 0 26px 60px rgba(34, 15, 75, 0.24) !important;
+    }
+
+    #experience .exp-left {
+      background: linear-gradient(145deg, #472599 0%, #271158 100%) !important;
+      color: #ffffff !important;
+      padding: 40px 32px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+    }
+
+    #experience .exp-badge {
+      display: inline-block !important;
+      width: fit-content !important;
+      background: #ffd166 !important;
+      color: #24114d !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 12px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1px !important;
+      padding: 7px 16px !important;
+      border-radius: 30px !important;
+      margin-bottom: 20px !important;
+      box-shadow: 0 4px 12px rgba(255, 209, 102, 0.3) !important;
+    }
+
+    #experience .exp-org-title {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 26px !important;
+      font-weight: 800 !important;
+      color: #ffffff !important;
+      margin-bottom: 10px !important;
+      line-height: 1.25 !important;
+    }
+
+    #experience .exp-role-sub {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 500 !important;
+      color: rgba(255, 255, 255, 0.9) !important;
+      margin-bottom: 6px !important;
+    }
+
+    #experience .exp-team-tag {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 13px !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+      margin-top: 10px !important;
+    }
+
+    #experience .exp-right {
+      padding: 38px 34px !important;
+      background: #ffffff !important;
+      display: flex !important;
+      align-items: center !important;
+    }
+
+    #experience .exp-grid-list {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)) !important;
+      gap: 16px !important;
+      width: 100% !important;
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 0 !important;
+    }
+
+    #experience .exp-grid-list li {
+      background: #f6f4fb !important;
+      padding: 15px 18px !important;
+      border-radius: 12px !important;
+      border-left: 4px solid #472599 !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 14px !important;
+      line-height: 1.5 !important;
+      color: #2d203d !important;
+      transition: background 0.25s ease, transform 0.25s ease !important;
+    }
+
+    #experience .exp-grid-list li:hover {
+      background: #ede8f8 !important;
+      transform: translateX(4px) !important;
+    }
+
+/* تصغير الكارت وتركيب خلفية AIPlans بتظليل هادي */
+    #portfolio .content-plan-split {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      width: 100% !important;
+      max-width: 100% !important;
+      min-height: 195px !important;
+      margin: 0 0 20px 0 !important;
+      border-radius: 14px !important;
+      overflow: hidden !important;
+      background: #ffffff !important;
+      box-shadow: 0 8px 20px rgba(27, 20, 45, 0.08) !important;
+      position: relative !important;
+      z-index: 1 !important;
+    }
+
+    #portfolio .content-plan-left {
+      flex: 0 0 36% !important;
+      max-width: 36% !important;
+      min-height: 195px !important;
+      background:
+        linear-gradient(135deg, rgba(28, 11, 66, 0.84) 0%, rgba(62, 22, 118, 0.80) 100%),
+        url("images/portfolio/AIPlans.png") center center / cover no-repeat !important;
+      color: #ffffff !important;
+      padding: 16px 18px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      gap: 8px !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+
+    #portfolio .content-plan-left > * {
+      position: relative !important;
+      z-index: 2 !important;
+    }
+
+    #portfolio .content-plan-right {
+      flex: 1 1 64% !important;
+      padding: 16px 20px !important;
+      background: #ffffff !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: center !important;
+      gap: 5px !important;
+    }
+
+    #portfolio .content-plan-right .project-title {
+      font-size: 1.05rem !important;
+      margin-bottom: 2px !important;
+    }
+
+    #portfolio .content-plan-right .project-desc {
+      margin-bottom: 2px !important;
+      font-size: 0.84rem !important;
+      line-height: 1.4 !important;
+    }
+
+    #portfolio .content-plan-right .plan-bullets {
+      margin: 2px 0 4px 0 !important;
+      padding: 0 !important;
+      list-style: none !important;
+      font-size: 0.8rem !important;
+      line-height: 1.38 !important;
+    }
+
+    @media (max-width: 991px) {
+      #portfolio .content-plan-left,
+      #portfolio .content-plan-right {
+        flex: 0 0 100% !important;
+        max-width: 100% !important;
+        min-height: auto !important;
+      }
+    }
+
+    #contact-section {
+      background: linear-gradient(135deg, #35187a 0%, #1c0b47 100%) !important;
+      color: #ffffff !important;
+      padding: 80px 0 36px 0 !important;
+      position: relative !important;
+    }
+
+    #contact-section .contact-main-title {
+      display: inline-block !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 40px !important;
+      font-weight: 800 !important;
+      letter-spacing: 1.5px !important;
+      text-transform: uppercase !important;
+      color: #ffd166 !important;
+      background: transparent !important;
+      border: none !important;
+      padding: 0 !important;
+      line-height: 1.2 !important;
+      margin-bottom: 14px !important;
+      text-shadow: 0 0 18px rgba(255, 209, 102, 0.45),
+                   0 0 36px rgba(255, 209, 102, 0.22) !important;
+    }
+
+    #contact-section .contact-desc {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 16px !important;
+      line-height: 1.6 !important;
+      color: rgba(255, 255, 255, 0.85) !important;
+      max-width: 540px !important;
+      margin-bottom: 28px !important;
+    }
+
+    #contact-section .contact-pills-wrap {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      gap: 14px !important;
+      margin-bottom: 50px !important;
+    }
+
+    #contact-section .contact-pill-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 10px !important;
+      padding: 13px 22px !important;
+      border-radius: 12px !important;
+      border: 1.5px solid rgba(255, 255, 255, 0.28) !important;
+      background: rgba(255, 255, 255, 0.06) !important;
+      color: #ffffff !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 15px !important;
+      font-weight: 600 !important;
+      text-decoration: none !important;
+      transition: all 0.25s ease !important;
+    }
+
+    #contact-section .contact-pill-btn:hover {
+      background: #ffd166 !important;
+      border-color: #ffd166 !important;
+      color: #1c0b47 !important;
+      transform: translateY(-3px) !important;
+    }
+
+    #contact-section .contact-footer-bar {
+      border-top: 1px solid rgba(255, 255, 255, 0.15) !important;
+      padding-top: 20px !important;
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      gap: 12px !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 13px !important;
+      color: rgba(255, 255, 255, 0.7) !important;
+    }
+    /* أزرار الفلترة التفاعلية */
+    #portfolio .portfolio-filter-bar {
+      display: flex !important;
+      flex-wrap: wrap !important;
+      justify-content: center !important;
+      gap: 10px !important;
+      margin-bottom: 28px !important;
+    }
+
+    #portfolio .filter-btn {
+      border: 1.5px solid #41228e !important;
+      background: #ffffff !important;
+      color: #41228e !important;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 13px !important;
+      font-weight: 600 !important;
+      padding: 7px 18px !important;
+      border-radius: 25px !important;
+      cursor: pointer !important;
+      transition: all 0.22s ease !important;
+    }
+
+    #portfolio .filter-btn:hover,
+    #portfolio .filter-btn.active {
+      background: #41228e !important;
+      color: #ffffff !important;
+      box-shadow: 0 8px 18px rgba(65, 34, 142, 0.2) !important;
+    }
+
+    /* تحديث خلفية AIPlans بتظليل أوضح للنص */
+   #portfolio .content-plan-left {
+      background:
+        linear-gradient(135deg, rgba(22, 8, 54, 0.66) 0%, rgba(54, 18, 106, 0.62) 100%),
+        url("images/portfolio/AIPlans.png") center center / cover no-repeat !important;
+    }
+
+    #portfolio .content-plan-left h3,
+    #portfolio .content-plan-left div {
+      text-shadow: 0 2px 10px rgba(10, 4, 28, 0.75) !important;
+    }
+
+    #portfolio .plan-pill-gold {
+      display: inline-block !important;
+      width: fit-content !important;
+      background: #ffc947 !important;
+      color: #1b142d !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      padding: 3px 10px !important;
+      border-radius: 999px !important;
+      margin-bottom: 5px !important;
+    }
+
+    #portfolio .plan-pill-soft {
+      display: inline-block !important;
+      background: rgba(255, 255, 255, 0.16) !important;
+      color: #ffffff !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      padding: 3px 9px !important;
+      border-radius: 999px !important;
+    }
+
+    #portfolio .plan-bullets {
+      list-style: none !important;
+      padding: 0 !important;
+      margin: 2px 0 6px 0 !important;
+      font-size: 13px !important;
+      color: #2d203d !important;
+    }
+
+    #portfolio .plan-bullets li {
+      margin-bottom: 4px !important;
+    }
+
+    #portfolio .plan-open-btn {
+      display: inline-flex !important;
+      align-items: center !important;
+      gap: 6px !important;
+      background: #41228e !important;
+      color: #ffffff !important;
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      padding: 8px 16px !important;
+      border-radius: 9px !important;
+      text-decoration: none !important;
+      transition: background 0.2s ease, transform 0.2s ease !important;
+    }
+
+    #portfolio .plan-open-btn:hover {
+      background: #2b1452 !important;
+      color: #ffc947 !important;
+      transform: translateY(-2px) !important;
+      text-decoration: none !important;
+    }
+
+    /* كروت المشاريع والـ Highlights */
+    #portfolio .project-card {
+      background: #ffffff !important;
+      border-radius: 16px !important;
+      overflow: hidden !important;
+      box-shadow: 0 12px 28px rgba(53, 39, 67, 0.08) !important;
+      border: 1px solid rgba(65, 34, 142, 0.07) !important;
+      height: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      transition: transform 0.3s ease, box-shadow 0.3s ease !important;
+    }
+
+    #portfolio .project-card:hover {
+      transform: translateY(-6px) !important;
+      box-shadow: 0 18px 36px rgba(65, 34, 142, 0.14) !important;
+    }
+
+    #portfolio .project-body {
+      padding: 20px !important;
+      display: flex !important;
+      flex-direction: column !important;
+      flex-grow: 1 !important;
+    }
+
+    #portfolio .project-cat {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 11px !important;
+      font-weight: 700 !important;
+      letter-spacing: 1px !important;
+      text-transform: uppercase !important;
+      color: #41228e !important;
+      margin-bottom: 6px !important;
+      display: block !important;
+    }
+
+    #portfolio .project-title {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 18px !important;
+      font-weight: 700 !important;
+      color: #222222 !important;
+      margin-bottom: 8px !important;
+    }
+
+    #portfolio .project-desc {
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif !important;
+      font-size: 13.5px !important;
+      line-height: 1.55 !important;
+      color: #555568 !important;
+      margin-bottom: 12px !important;
+    }
+
+    #portfolio .project-extra {
+      display: none !important;
+      background: #f6f4fb !important;
+      border-left: 3px solid #41228e !important;
+      padding: 10px 12px !important;
+      border-radius: 8px !important;
+      font-size: 13px !important;
+      color: #2d203d !important;
+      margin-bottom: 12px !important;
+    }
+
+    #portfolio .project-extra.open {
+      display: block !important;
+    }
+
+    #portfolio .project-toggle-btn {
+      margin-top: auto !important;
+      align-self: flex-start !important;
+      background: transparent !important;
+      border: none !important;
+      color: #41228e !important;
+      font-weight: 700 !important;
+      font-size: 13px !important;
+      padding: 0 !important;
+      cursor: pointer !important;
+      text-decoration: underline !important;
+    }
+
+    #portfolio .project-item.hidden-project {
+      display: none !important;
+    }
+
+    #portfolio .media-badge-top {
+      position: absolute !important;
+      top: 12px !important;
+      left: 12px !important;
+      background: rgba(255, 255, 255, 0.18) !important;
+      backdrop-filter: blur(6px) !important;
+      color: #ffffff !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      padding: 4px 10px !important;
+      border-radius: 12px !important;
+    }
+  </style>
+</head>
+
+<body>
+
+<header class="navigation fixed-top">
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <a class="navbar-brand font-tertiary h3" href="index.html">MM / PORTFOLIO</a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse"
+      data-target="#navigation" aria-controls="navigation"
+      aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse text-center" id="navigation">
+      <ul class="navbar-nav ml-auto">
+        <li class="nav-item">
+          <a class="nav-link" href="#home">Home</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#about">About</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#experience">Experience</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#portfolio">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="https://docs.google.com/document/d/1-t85HaX8SstLc7a3l8zTlqhr0Ymcpe9I7sUAJmzJ9jY/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Content Plans</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" href="#contact-section">CONTACT</a>
+        </li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<!-- hero area -->
+<section class="hero-area bg-primary" id="home">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-11 mx-auto">
+        <h1 class="text-white font-tertiary">
+          Hi! I’m <br>
+          Menna Tullah Magdy <br>
+          <span style="font-size: 0.55em; font-weight: 600; display: block; margin-top: 10px;">
+            Aspiring Digital Marketer
+          </span>
+        </h1>
+      </div>
+    </div>
+  </div>
+  <div class="layer-bg w-100">
+    <img class="img-fluid w-100" src="images/illustrations/leaf-bg.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l2">
+    <img src="images/illustrations/dots-cyan.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l3">
+    <img src="images/illustrations/leaf-orange.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l4">
+    <img src="images/illustrations/dots-orange.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l5">
+    <img src="images/illustrations/leaf-yellow.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l6">
+    <img src="images/illustrations/leaf-cyan.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l7">
+    <img src="images/illustrations/dots-group-orange.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l8">
+    <img src="images/illustrations/leaf-pink-round.png" alt="bg-shape">
+  </div>
+  <div class="layer" id="l9">
+    <img src="images/illustrations/leaf-cyan-2.png" alt="bg-shape">
+  </div>
+</section>
+<!-- /hero area -->
+
+<!-- about -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="row align-items-center">
+
+      <div class="col-lg-5 mb-5 mb-lg-0">
+        <span class="about-label">GET TO KNOW ME</span>
+
+        <h2 class="about-heading">
+          Turning Ideas Into
+          <span>Digital Experiences.</span>
+        </h2>
+
+        <p class="about-intro">
+          Creative thinking, audience understanding,
+          and practical experience across social media activities.
+        </p>
+
+<div style="margin-top: 24px; width: 240px; height: 290px; max-width: 100%; overflow: hidden; border-radius: 125px 125px 16px 16px; border: 4px solid #ffffff; box-shadow: 0 12px 28px rgba(65, 34, 142, 0.14); background: #f3effb;">
+  <img src="images/portfolio/PERSONALPHOTO.jpeg" alt="Personal Photo" style="width: 240px; height: 290px; max-width: 100%; object-fit: cover; object-position: center top; border-radius: 125px 125px 16px 16px; display: block;">
+</div>
+      </div>
+
+      <div class="col-lg-6 offset-lg-1">
+
+        <div class="about-item">
+          <h5>A Little Introduction</h5>
+          <p>
+            I am a Business Administration graduate from
+            Ain Shams University with a strong interest in
+            social media and digital communication.
+          </p>
+        </div>
+
+        <div class="about-item">
+          <h5>My Experience</h5>
+          <p>
+            Through my experience with Youth Leading Youth (YLY),
+            I developed practical experience in content development,
+            audience engagement, campaign planning, and event coverage.
+          </p>
+        </div>
+
+        <div class="about-item">
+          <h5>My Creative Side</h5>
+          <p>
+            I also explore AI tools to create digital content
+            and develop creative visual concepts.
+          </p>
+        </div>
+
+        <a href="#portfolio" class="btn btn-primary mt-3">
+          Explore My Projects
+        </a>
+
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /about -->
+
+
+<!-- skills -->
+<section class="section skill-showcase" id="skills">
+  <div class="container">
+
+    <div class="skills-header text-center mb-5">
+      <span class="skills-eyebrow">WHAT I CAN DO</span>
+      <h2 class="skills-main-title">Skills &amp; Creativity.</h2>
+      <p class="skills-subtitle mx-auto">
+        Creative ideas, meaningful content, and engaging experiences.
+      </p>
+    </div>
+
+    <div class="row text-center">
+
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="skill-card">
+          <div class="skill-color-box skill-orange">
+            <img src="images/portfolio/content-development.svg" alt="Content Development" class="skill-icon-img">
+            <span class="skill-tag">Captions &amp; Ideas</span>
+          </div>
+          <h5 class="skill-name">Content Development</h5>
+          <span class="skill-sub">Social posts &amp; storytelling</span>
+          <div class="skill-number">01</div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="skill-card">
+          <div class="skill-color-box skill-purple">
+            <img src="images/portfolio/audience-engagement.svg" alt="Audience Engagement" class="skill-icon-img">
+            <span class="skill-tag">Community &amp; Polls</span>
+          </div>
+          <h5 class="skill-name">Audience Engagement</h5>
+          <span class="skill-sub">Interactive formats &amp; reach</span>
+          <div class="skill-number">02</div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="skill-card">
+          <div class="skill-color-box skill-blue">
+            <img src="images/portfolio/campaign-planning.svg" alt="Campaign Planning" class="skill-icon-img">
+            <span class="skill-tag">Seasonal &amp; Events</span>
+          </div>
+          <h5 class="skill-name">Campaign Planning</h5>
+          <span class="skill-sub">Promotional flow &amp; themes</span>
+          <div class="skill-number">03</div>
+        </div>
+      </div>
+
+      <div class="col-lg-3 col-md-6 mb-4">
+        <div class="skill-card">
+          <div class="skill-color-box skill-coral">
+            <img src="images/portfolio/event-coverage.svg" alt="Event Coverage" class="skill-icon-img">
+            <span class="skill-tag">Photo &amp; Video</span>
+          </div>
+          <h5 class="skill-name">Event Coverage</h5>
+          <span class="skill-sub">Visual documentation &amp; recap</span>
+          <div class="skill-number">04</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- /skills -->
+
+<!-- experience -->
+<section class="section" id="experience">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-title">Experience</h2>
+        <p class="exp-subtitle">
+          Teamwork, content development, and event support through a youth-led initiative.
+        </p>
+      </div>
+
+      <div class="col-lg-11 mx-auto">
+        <div class="exp-split-card row no-gutters">
+          
+          <!-- الجزء الشمال: الهوية والدور -->
+          <div class="col-lg-4 exp-left">
+            <span class="exp-badge">AUG 2025 — MAY 2026</span>
+            <h3 class="exp-org-title">Youth Leading Youth (YLY)</h3>
+            <p class="exp-role-sub">Vice Leader – Social Media Committee</p>
+            <span class="exp-team-tag">GEN-Y Team · Season 7</span>
+          </div>
+
+          <!-- الجزء اليمين: المهام في مربعات تفاعلية -->
+          <div class="col-lg-8 exp-right">
+            <ul class="exp-grid-list">
+              <li>Contributed to social media content planning and brainstorming.</li>
+              <li>Developed interactive content ideas and social media captions.</li>
+              <li>Participated in campaign planning and promotional activities.</li>
+              <li>Supported event coverage through photography.</li>
+              <li>Followed up on team tasks and supported coordination.</li>
+              <li>Contributed to audience engagement initiatives.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<!-- /experience -->
+
+<!-- portfolio -->
+<section class="section" id="portfolio">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center mb-3">
+        <span class="text-uppercase font-weight-bold" style="font-size: 12px; letter-spacing: 1.5px; color: #41228e;">
+          09 / Selected Work
+        </span>
+        <h2 class="section-title mt-1">Projects &amp; Contributions</h2>
+        <p class="font-secondary text-muted mx-auto" style="max-width: 620px;">
+          A selection of projects and activities that reflect my contribution to social media, campaigns, and visual coverage.
+        </p>
+      </div>
+    </div>
+
+    <!-- أزرار الفلترة التفاعلية -->
+    <div class="portfolio-filter-bar">
+      <button type="button" class="filter-btn active" data-filter="all">All Work</button>
+      <button type="button" class="filter-btn" data-filter="visual">Photography &amp; Video</button>
+      <button type="button" class="filter-btn" data-filter="campaign">Campaigns &amp; Content</button>
+    </div>
+
+    <!-- البطاقة الأفقية المقسّمة (Split) لخطط المحتوى والأفكار التفاعلية -->
+    <div id="content-plans" class="project-item content-plan-split" data-category="campaign">
+      <div class="content-plan-left">
+        <div>
+          <span class="plan-pill-gold" style="margin-bottom: 5px; display: inline-block; font-size: 0.72rem; padding: 3px 10px;">Google Doc Deck</span>
+          <div style="font-size: 10px; letter-spacing: 1px; text-transform: uppercase; color: #ffc947; font-weight: 700; margin-bottom: 3px;">
+            Content Plans &amp; Ideation
+          </div>
+          <h3 style="color: #ffffff; font-size: 16.5px; font-weight: 800; line-height: 1.25; margin: 0;">
+            Campaign Plans &amp; Interactive Content Bank
+          </h3>
+        </div>
+
+        <div style="display: flex; flex-wrap: wrap; gap: 5px;">
+          <span class="plan-pill-soft" style="font-size: 0.7rem; padding: 3px 8px;">Event Campaigns</span>
+          <span class="plan-pill-soft" style="font-size: 0.7rem; padding: 3px 8px;">Seasonal Campaigns</span>
+          <span class="plan-pill-soft" style="font-size: 0.7rem; padding: 3px 8px;">Interactive Bank</span>
+        </div>
+      </div>
+
+      <div class="content-plan-right">
+        <span class="project-cat">CONTENT STRATEGY &amp; COPYWRITING PLANS</span>
+        <h4 class="project-title">Structured Content Plans &amp; Engagement Concepts</h4>
+        <p class="project-desc">
+          A consolidated document covering phased event campaign plans, seasonal concepts, and interactive community prompts prepared for social media execution.
+        </p>
+
+        <ul class="plan-bullets">
+          <li><strong>&bull; Phased Event Plans:</strong> Messaging and rollout stages across campaigns (including It's On Summit).</li>
+          <li><strong>&bull; Seasonal Campaigns:</strong> Thematic concepts and captions for Ramadan &amp; Eid.</li>
+          <li><strong>&bull; Interactive Formats:</strong> Recurring engagement ideas and post copy variations.</li>
+        </ul>
+
+        <div class="project-extra" style="display: none; margin-top: 4px;">
+          <strong>Key Focus:</strong> Bridges campaign planning, copywriting angles, and audience interaction in one organized reference for hiring managers.
+        </div>
+
+        <div style="display: flex; align-items: center; gap: 18px; flex-wrap: wrap; margin-top: 8px;">
+          <a href="https://docs.google.com/document/d/1-t85HaX8SstLc7a3l8zTlqhr0Ymcpe9I7sUAJmzJ9jY/edit?tab=t.0" target="_blank" rel="noopener noreferrer" class="plan-open-btn">
+            Open Document &#8599;
+          </a>
+          <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+            Show Highlights +
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="row justify-content-center">
+<!-- المشروع 1 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="campaign">
+        <div class="project-card">
+          <a href="https://www.facebook.com/share/p/1LZp9cTN7H/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; position: relative; z-index: 2; cursor: pointer;">
+            <div class="project-media" style="display: block; padding: 0; margin: 0; overflow: hidden; height: 220px; position: relative; background: #1a103c;">
+              <img src="images/portfolio/itisonevent.png" alt="It's On Summit Campaign" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; z-index: 1;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 9, 42, 0.35) 0%, rgba(18, 9, 42, 0.05) 50%, rgba(18, 9, 42, 0.45) 100%); z-index: 2; pointer-events: none;"></div>
+              <span class="media-badge-top" style="position: absolute; top: 14px; left: 14px; z-index: 3; margin: 0;">It's On Summit Campaign</span>
+              <span style="position: absolute; bottom: 14px; right: 14px; z-index: 3; background: #ffc947; color: #1b142d; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">Copy &amp; Visuals</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <span class="project-cat">CAMPAIGN COPYWRITING &amp; VISUAL DESIGN</span>
+            <h4 class="project-title">It's On Summit — Promotional Series</h4>
+            <p class="project-desc">
+              Created promotional copy and visual assets for YLY's It's On Summit, driving excitement, momentum, and registration urgency across youth audiences.
+            </p>
+
+            <!-- شبكة الروابط الثلاثة -->
+            <div style="margin: 12px 0 6px; padding: 8px; border-radius: 12px; background: #f5f1fc; border: 1px solid rgba(59, 29, 110, 0.14); position: relative; z-index: 2;">
+              <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6c5b8c; margin-bottom: 6px; padding-left: 2px;">
+                Campaign Posts (3)
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px;">
+                <a href="https://www.facebook.com/share/p/1LZp9cTN7H/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: #2b1452; background: #ffffff; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(59, 29, 110, 0.14); text-decoration: none;">
+                  <span>Launch</span>
+                  <span>&#8599;</span>
+                </a>
+                <a href="https://www.facebook.com/share/p/1CpKgoPGcr/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: #3b1d6e; background: #ffffff; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(59, 29, 110, 0.12); text-decoration: none;">
+                  <span>Momentum</span>
+                  <span>&#8599;</span>
+                </a>
+                <a href="https://www.facebook.com/share/p/1CtTxRykze/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: #3b1d6e; background: #ffffff; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(59, 29, 110, 0.12); text-decoration: none;">
+                  <span>Final Call</span>
+                  <span>&#8599;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-extra" style="display: none; margin-top: 10px;">
+              <strong>Key Focus:</strong> Copywriting &amp; Visual Design across a 3-part event series — sparking curiosity at launch, building readiness in the middle phase, and driving final-day sign-ups.
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+                Show Highlights +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- المشروع 2: يوم الأرض - جامعة عين شمس -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="visual">
+        <div class="project-card">
+          <div class="project-media media-earth" style="padding: 0; overflow: hidden; height: 220px; position: relative; background: linear-gradient(135deg, #164e3b 0%, #2f855a 55%, #b7791f 100%);">
+            <video controls preload="metadata" playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              <source src="videos/earth-day.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">ENVIRONMENTAL AWARENESS ACTIVITY</span>
+            <h4 class="project-title">Earth Day - Ain Shams University</h4>
+            <p class="project-desc">
+              Participated in the university's Earth Day awareness activity through photography, direct interaction, and environmental awareness.
+            </p>
+            <div class="project-extra">
+              <strong>Key Focus:</strong> On-campus environmental awareness, direct student engagement, and visual event coverage.
+            </div>
+            <button type="button" class="project-toggle-btn" onclick="toggleProjectDetails(this)">
+              Show Highlights +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- المشروع 3 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="campaign">
+        <div class="project-card">
+          <div class="project-media media-ramadan" style="padding: 0; overflow: hidden; height: 220px;">
+            <video controls preload="metadata" playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              <source src="videos/event-coverage.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">Ramadan Campaign</span>
+            <h4 class="project-title">Seasonal Content &amp; Engagement</h4>
+            <p class="project-desc">
+              Content ideas &middot; Engagement &middot; Photography.
+            </p>
+            <div class="project-extra">
+              <strong>Key Focus:</strong> Brainstorming seasonal themes, crafting engaging captions, and supporting visual posts.
+            </div>
+            <button type="button" class="project-toggle-btn" onclick="toggleProjectDetails(this)">
+              Show Highlights +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- المشروع 4 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="campaign">
+        <div class="project-card">
+          <a href="https://www.facebook.com/share/v/1DANsV5YFt/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; position: relative; z-index: 2; cursor: pointer;">
+            <div class="project-media" style="display: block; padding: 0; margin: 0; overflow: hidden; height: 220px; position: relative; background: #1a103c;">
+              <img src="images/portfolio/post-project4.PNG" alt="Humorous Social Media Content" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; z-index: 1;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 9, 42, 0.35) 0%, rgba(18, 9, 42, 0.05) 50%, rgba(18, 9, 42, 0.45) 100%); z-index: 2; pointer-events: none;"></div>
+              <span class="media-badge-top" style="position: absolute; top: 14px; left: 14px; z-index: 3; margin: 0;">Social Media &amp; Reels</span>
+              <span style="position: absolute; bottom: 14px; right: 14px; z-index: 3; background: #ffc947; color: #1b142d; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">Copywriting</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <span class="project-cat">ENTERTAINMENT &amp; ENGAGEMENT</span>
+            <h4 class="project-title">Humorous Social Media Content</h4>
+            <p class="project-desc">
+              A humorous post highlighting the importance of translation through relatable comedy, designed to entertain the audience and encourage engagement.
+            </p>
+            <div class="project-extra" style="display: none; margin-top: 10px;">
+              <strong>Key Focus:</strong> Relatable comedy hook, clear value of translation, and strong audience engagement.
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+                Show Highlights +
+              </button>
+              <a href="https://www.facebook.com/share/v/1DANsV5YFt/" target="_blank" rel="noopener noreferrer" style="font-size: 0.9rem; font-weight: 700; color: #3b1d6e; text-decoration: none; position: relative; z-index: 2; cursor: pointer;">
+                View Post &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- المشروع 5 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="visual">
+        <div class="project-card">
+          <div class="project-media media-reels" style="padding: 0; overflow: hidden; height: 220px; position: relative; background: #1a103c;">
+            <video controls preload="metadata" playsinline style="width: 100%; height: 100%; object-fit: cover; display: block;">
+              <source src="videos/winter-in-egypt.mp4" type="video/mp4">
+              Your browser does not support the video tag.
+            </video>
+          </div>
+          <div class="project-body">
+            <span class="project-cat">AI-ASSISTED CONTENT CREATION</span>
+            <h4 class="project-title">Winter in Egypt</h4>
+            <p class="project-desc">
+              Created a complete video inspired by winter in Egypt using AI tools and exploring AI-assisted visual content creation.
+            </p>
+            <div class="project-extra">
+              <strong>Key Focus:</strong> AI video generation, winter-inspired visual storytelling, and creative AI workflows.
+            </div>
+            <button type="button" class="project-toggle-btn" onclick="toggleProjectDetails(this)">
+              Show Highlights +
+            </button>
+          </div>
+        </div>
+      </div>
+
+   <!-- المشروع 6 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="campaign">
+        <div class="project-card">
+          <a href="https://www.facebook.com/share/p/1EUpFM1hX8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; position: relative; z-index: 2; cursor: pointer;">
+            <div class="project-media" style="display: block; padding: 0; margin: 0; overflow: hidden; height: 220px; position: relative; background: #0d1326;">
+              <img src="images/portfolio/ramdan.png" alt="Ramadan Seasonal & Community Copywriting" style="position: relative; width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; z-index: 1;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 9, 42, 0.35) 0%, rgba(18, 9, 42, 0.05) 50%, rgba(18, 9, 42, 0.45) 100%); z-index: 2; pointer-events: none;"></div>
+              <span class="media-badge-top" style="position: absolute; top: 14px; left: 14px; z-index: 3; margin: 0;">YLY Seasonal Series</span>
+              <span style="position: absolute; bottom: 14px; right: 14px; z-index: 3; background: #ffc947; color: #1b142d; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">Copywriting</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <span class="project-cat">SEASONAL &amp; COMMUNITY ENGAGEMENT</span>
+            <h4 class="project-title">Ramadan Seasonal &amp; Community Copywriting</h4>
+            <p class="project-desc">
+              Crafted warm, culturally resonant copy for YLY's Ramadan posts—blending reflective daily supplication ("Wird El-Youm") with festive community spirit ("Ramadan Decorations") to drive warmth and engagement.
+            </p>
+
+            <!-- شبكة الروابط الرمضانية -->
+            <div style="margin: 12px 0 6px; padding: 8px; border-radius: 12px; background: #f5f1fc; border: 1px solid rgba(59, 29, 110, 0.14); position: relative; z-index: 2;">
+              <div style="font-size: 0.7rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; color: #6c5b8c; margin-bottom: 6px; padding-left: 2px;">
+                Featured Posts (2)
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px;">
+                <a href="https://www.facebook.com/share/p/1EUpFM1hX8/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: #2b1452; background: #ffffff; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(59, 29, 110, 0.14); text-decoration: none;">
+                  <span>Wird El-Youm</span>
+                  <span>&#8599;</span>
+                </a>
+                <a href="https://www.facebook.com/share/p/1ENEKsMVjr/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" style="display: flex; align-items: center; justify-content: space-between; font-size: 0.76rem; font-weight: 700; color: #3b1d6e; background: #ffffff; padding: 6px 8px; border-radius: 8px; border: 1px solid rgba(59, 29, 110, 0.12); text-decoration: none;">
+                  <span>Ramadan Vibe</span>
+                  <span>&#8599;</span>
+                </a>
+              </div>
+            </div>
+
+            <div class="project-extra" style="display: none; margin-top: 10px;">
+              <strong>Key Focus:</strong> Copywriting — adapting tone seamlessly from calm reflection and prayer ("Let your heart precede your tongue in supplication") to lively community participation around Ramadan decorations.
+            </div>
+
+            <div style="margin-top: 10px;">
+              <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+                Show Highlights +
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    <!-- المشروع 7 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="campaign">
+        <div class="project-card">
+          <a href="https://www.facebook.com/share/p/1KdBorxHEc/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; position: relative; z-index: 2; cursor: pointer;">
+            <div class="project-media" style="display: block; padding: 0; margin: 0; overflow: hidden; height: 220px; position: relative; background: #1a103c;">
+              <img src="images/portfolio/OLDTIMES.png" alt="A Taste of the Good Old Days" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 9, 42, 0.45) 0%, rgba(18, 9, 42, 0.1) 50%, rgba(18, 9, 42, 0.55) 100%); z-index: 1;"></div>
+              <span class="media-badge-top" style="position: absolute; top: 14px; left: 14px; z-index: 2; margin: 0;">Social Media Content</span>
+              <span style="position: absolute; bottom: 14px; right: 14px; z-index: 2; background: #ffc947; color: #1b142d; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">Copywriting</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <span class="project-cat">NOSTALGIC &amp; EMOTIONAL CONTENT</span>
+            <h4 class="project-title">A Taste of the Good Old Days</h4>
+            <p class="project-desc">
+              An emotional post designed to evoke nostalgia by highlighting simple memories, familiar moments, and the little things that made the past special.
+            </p>
+            <div class="project-extra" style="display: none; margin-top: 10px;">
+              <strong>Key Focus:</strong> Copywriting — crafting warm, nostalgic storytelling around everyday memories and shared emotional moments to build connection and engagement.
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+                Show Highlights +
+              </button>
+              <a href="https://www.facebook.com/share/p/1KdBorxHEc/" target="_blank" rel="noopener noreferrer" style="font-size: 0.9rem; font-weight: 700; color: #3b1d6e; text-decoration: none; position: relative; z-index: 2; cursor: pointer;">
+                View Post &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+ <!-- المشروع 8 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="visual">
+        <div class="project-card">
+          <a href="https://www.facebook.com/share/p/1E8CrruuRD/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; position: relative; z-index: 2; cursor: pointer;">
+            <div class="project-media" style="display: block; padding: 0; margin: 0; overflow: hidden; height: 220px; position: relative; background: #1a103c;">
+              <img src="images/portfolio/yly-session.jpg" alt="Committees Activities Coverage" style="position: relative; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 9, 42, 0.45) 0%, rgba(18, 9, 42, 0.1) 50%, rgba(18, 9, 42, 0.55) 100%); z-index: 1;"></div>
+              <span class="media-badge-top" style="position: absolute; top: 14px; left: 14px; z-index: 2; margin: 0;">YLY Team Session Photography</span>
+              <span style="position: absolute; bottom: 14px; right: 14px; z-index: 2; background: #ffc947; color: #1b142d; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">Photography &amp; Coverage</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <span class="project-cat">EVENT PHOTOGRAPHY &amp; SOCIAL MEDIA SUPPORT</span>
+            <h4 class="project-title">Committees Activities Coverage</h4>
+            <p class="project-desc">
+              Documented YLY committees' sessions and internal activities through live photography, capturing team collaboration and key moments for social media coverage.
+            </p>
+            <div class="project-extra" style="display: none; margin-top: 10px;">
+              <strong>Key Focus:</strong> Event Photography &amp; Visual Documentation — capturing authentic team engagement, interactive sessions, and ready-to-publish visual recaps.
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+                Show Highlights +
+              </button>
+              <a href="https://www.facebook.com/share/p/1E8CrruuRD/" target="_blank" rel="noopener noreferrer" style="font-size: 0.9rem; font-weight: 700; color: #3b1d6e; text-decoration: none; position: relative; z-index: 2; cursor: pointer;">
+                View Post &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- المشروع 9 -->
+      <div class="col-lg-4 col-md-6 mb-4 project-item" data-category="campaign">
+        <div class="project-card">
+          <a href="https://www.facebook.com/share/v/1EcgHpajHa/" target="_blank" rel="noopener noreferrer" style="text-decoration: none; color: inherit; display: block; position: relative; z-index: 2; cursor: pointer;">
+            <div class="project-media" style="display: block; padding: 0; margin: 0; overflow: hidden; height: 220px; position: relative; background: #1a103c;">
+              <img src="images/portfolio/RUNNING.png" alt="When Running Meets Reality!" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;">
+              <div style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(18, 9, 42, 0.45) 0%, rgba(18, 9, 42, 0.1) 50%, rgba(18, 9, 42, 0.55) 100%); z-index: 1;"></div>
+              <span class="media-badge-top" style="position: absolute; top: 14px; left: 14px; z-index: 2; margin: 0;">Social Media Content</span>
+              <span style="position: absolute; bottom: 14px; right: 14px; z-index: 2; background: #ffc947; color: #1b142d; font-size: 0.75rem; font-weight: 700; padding: 5px 12px; border-radius: 999px; box-shadow: 0 4px 10px rgba(0,0,0,0.18);">Idea, Copy &amp; Visuals</span>
+            </div>
+          </a>
+          <div class="project-body">
+            <span class="project-cat">HUMOROUS EVENT CONTENT</span>
+            <h4 class="project-title">When Running Meets Reality!</h4>
+            <p class="project-desc">
+              A humorous visual content idea combining marathon moments with a familiar comedy reference to create entertaining and relatable event coverage.
+            </p>
+            <div class="project-extra" style="display: none; margin-top: 10px;">
+              <strong>Key Focus:</strong> Content Idea, Copywriting &amp; Visual Design — blending relatable comedy and dynamic marathon visuals into engaging event content.
+            </div>
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 8px;">
+              <button type="button" class="project-toggle-btn" onclick="toggleCardHighlights(this)" style="margin: 0;">
+                Show Highlights +
+              </button>
+              <a href="https://www.facebook.com/share/v/1EcgHpajHa/" target="_blank" rel="noopener noreferrer" style="font-size: 0.9rem; font-weight: 700; color: #3b1d6e; text-decoration: none; position: relative; z-index: 2; cursor: pointer;">
+                View Post &#8599;
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<!-- /portfolio -->
+<!-- contact & footer -->
+<section id="contact-section" style="width: 100%; max-width: 100%; display: block !important; visibility: visible !important; opacity: 1 !important; position: relative; z-index: 2; clear: both;">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-9">
+        <h2 class="contact-main-title">LET'S CONNECT</h2>
+        <p class="contact-desc">
+          I'm open to opportunities in social media and digital communication.
+        </p>
+
+        <div class="contact-pills-wrap">
+          <a href="mailto:mennamagdy9879@gmail.com" class="contact-pill-btn">
+            <span class="contact-icon-badge">&#9993;</span>
+            <span>mennamagdy9879@gmail.com</span>
+          </a>
+
+          <a href="tel:+201067894277" class="contact-pill-btn">
+            <span class="contact-icon-badge">&#9742;</span>
+            <span>+20 106 789 4277</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-footer-bar">
+      <span>&copy; 2026 Menna Magdy &middot; Social Media Specialist Portfolio</span>
+      <span class="footer-brand-tag">MM / PORTFOLIO</span>
+    </div>
+  </div>
+</section>
+<!-- /contact & footer -->
+
+<script>
+  document.querySelectorAll('#portfolio .filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#portfolio .filter-btn').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      this.classList.add('active');
+
+      var filter = this.getAttribute('data-filter');
+      document.querySelectorAll('#portfolio .project-item').forEach(function (item) {
+        var category = item.getAttribute('data-category');
+        if (filter === 'all' || category === filter) {
+          item.classList.remove('hidden-project');
+        } else {
+          item.classList.add('hidden-project');
+        }
+      });
+    });
+  });
+
+  function toggleProjectDetails(button) {
+    var extraBox = button.previousElementSibling;
+    var isOpen = extraBox.classList.toggle('open');
+    button.textContent = isOpen ? 'Hide Highlights -' : 'Show Highlights +';
+  }
+
+  function toggleCardHighlights(btn) {
+    var body = btn.closest('.project-body, .content-plan-right');
+    if (!body) return;
+    var extra = body.querySelector('.project-extra');
+    if (!extra) return;
+
+    var isHidden = extra.style.display === 'none' || getComputedStyle(extra).display === 'none';
+    extra.style.setProperty('display', isHidden ? 'block' : 'none', 'important');
+    btn.textContent = isHidden ? 'Hide Highlights -' : 'Show Highlights +';
+  }
+</script>
+
+</body>
+</html>
